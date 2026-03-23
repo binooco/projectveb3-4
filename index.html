@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Каса ремонтної майстерні - Варіант 25</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="app">
+        <h1>Каса ремонтної майстерні</h1>
+        
+        <div class="controls">
+            <input type="text" id="search-input" placeholder="Пошук послуги за назвою...">
+            <select id="category-filter">
+                <option value="all">Усі категорії</option>
+                <option value="Смартфони">Смартфони</option>
+                <option value="Ноутбуки">Ноутбуки</option>
+            </select>
+        </div>
+
+        <div id="services-list"></div>
+
+        <div id="cart-section">
+            <h2>Ваше замовлення</h2>
+            <div id="cart-items">
+                <p class="empty-msg">Замовлення порожнє</p>
+            </div>
+            <div id="cart-total">
+                <strong>Разом до сплати: <span id="total-amount">0</span> грн</strong>
+            </div>
+            <button id="checkout-btn">Оформити квитанцію</button>
+        </div>
+
+        <div id="receipt"></div>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

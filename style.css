@@ -1,0 +1,206 @@
+/* --- ОСНОВНІ ЗМІННІ ТА НАЛАШТУВАННЯ --- */
+:root {
+    --primary-color: #2c3e50;
+    --accent-color: #3498db;
+    --success-color: #27ae60;
+    --danger-color: #e74c3c;
+    --bg-color: #f4f7f6;
+    --text-color: #333;
+    --card-bg: #ffffff;
+    --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+}
+
+#app {
+    max-width: 900px;
+    width: 100%;
+    background: var(--card-bg);
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    position: relative;
+}
+
+h1, h2, h3 {
+    text-align: center;
+    color: var(--primary-color);
+}
+
+/* --- ПОШУК ТА ВВОДИ --- */
+#search-input, .admin-input {
+    width: 100%;
+    padding: 12px 20px;
+    margin-bottom: 30px;
+    border: 2px solid #ddd;
+    border-radius: 25px;
+    font-size: 16px;
+    transition: border-color 0.3s;
+    box-sizing: border-box;
+}
+
+#search-input:focus {
+    outline: none;
+    border-color: var(--accent-color);
+}
+
+/* --- СІТКА ПОСЛУГ --- */
+#services-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 20px;
+    margin-bottom: 40px;
+}
+
+.service-card {
+    background: #fff;
+    border: 1px solid #eee;
+    padding: 20px;
+    border-radius: 10px;
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.service-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+}
+
+/* --- КОРЗИНА (ВАШЕ ЗАМОВЛЕННЯ) --- */
+#cart-section {
+    margin-top: 40px;
+    padding: 20px;
+    border: 2px solid var(--accent-color);
+    border-radius: 10px;
+    background: #fdfdfd;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.empty-msg {
+    color: #999;
+    font-style: italic;
+    text-align: center;
+}
+
+/* --- ПАНЕЛЬ АДМІНІСТРАТОРА --- */
+#admin-panel {
+    border: 2px dashed var(--primary-color);
+    padding: 20px;
+    margin-bottom: 20px;
+    background: #ecf0f1;
+    border-radius: 10px;
+}
+
+.admin-controls {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.admin-controls input {
+    padding: 10px;
+    border: 1px solid #bdc3c7;
+    border-radius: 5px;
+}
+
+/* --- МОДАЛЬНЕ ВІКНО (РЕЄСТРАЦІЯ/ВХІД) --- */
+.modal {
+    position: fixed;
+    top: 0; left: 0; 
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.7);
+    display: none; /* Керується через JS (flex) */
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    width: 100%;
+    max-width: 350px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+.modal-content h2 { margin-top: 0; }
+
+.modal-content input {
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+
+/* --- КНОПКИ --- */
+button {
+    cursor: pointer;
+    border: none;
+    border-radius: 6px;
+    padding: 10px 15px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+button:active { transform: scale(0.98); }
+
+.service-card button { background: var(--accent-color); color: white; margin-top: 15px; }
+.service-card button:hover { background: #2980b9; }
+
+.remove-btn { background: var(--danger-color); color: white; font-size: 12px; }
+.remove-btn:hover { background: #c0392b; }
+
+#checkout-btn {
+    width: 100%;
+    padding: 15px;
+    background: var(--success-color);
+    color: white;
+    font-size: 18px;
+    margin-top: 20px;
+}
+#checkout-btn:hover { background: #219150; }
+
+.secondary-btn { background: #95a5a6; color: white; margin-top: 5px; }
+.close-btn { background: none; color: #7f8c8d; text-decoration: underline; font-size: 13px; }
+
+/* --- КВИТАНЦІЯ (ЧЕК) --- */
+.receipt-box {
+    background: #fffbe6;
+    border: 1px dashed #f1c40f;
+    padding: 20px;
+    margin-top: 20px;
+    font-family: 'Courier New', Courier, monospace;
+    border-radius: 4px;
+}
+
+.receipt-box h4 { text-align: center; margin-bottom: 10px; border-bottom: 1px solid #eee; padding-bottom: 5px; }
+.receipt-box ul { list-style: none; padding: 0; }
+.receipt-box li { display: flex; justify-content: space-between; margin-bottom: 5px; }
+
+/* --- АДАПТИВНІСТЬ --- */
+@media (max-width: 600px) {
+    #app { padding: 15px; }
+    .service-card { text-align: center; }
+    .admin-controls { flex-direction: column; }
+}
